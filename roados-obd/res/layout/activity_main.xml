@@ -1,0 +1,1267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:orientation="vertical"
+    android:paddingLeft="14dp"
+    android:paddingTop="6dp"
+    android:paddingRight="14dp"
+    android:paddingBottom="8dp">
+
+    <!-- Minimal Apple Top Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="-0.02"
+                android:text="RoadOS"
+                android:textColor="#F5F7FA"
+                android:textSize="18sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.06"
+                android:text="WAGONR K10B"
+                android:textColor="#636366"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Apple Segmented Pill Control -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_marginLeft="18dp"
+            android:layout_marginRight="14dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_pill_bar"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="3dp">
+
+            <Button
+                android:id="@+id/tabCockpit"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_active"
+                android:fontFamily="sans-serif-medium"
+                android:stateListAnimator="@null"
+                android:text="Cockpit"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/tabFuel"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_idle"
+                android:fontFamily="sans-serif-medium"
+                android:stateListAnimator="@null"
+                android:text="Fuel &amp; Trips"
+                android:textAllCaps="false"
+                android:textColor="#8E8E93"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/tabDiag"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_idle"
+                android:fontFamily="sans-serif-medium"
+                android:stateListAnimator="@null"
+                android:text="Mechanic"
+                android:textAllCaps="false"
+                android:textColor="#8E8E93"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/tabSetup"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_idle"
+                android:fontFamily="sans-serif-medium"
+                android:stateListAnimator="@null"
+                android:text="Setup"
+                android:textAllCaps="false"
+                android:textColor="#8E8E93"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Live Connection Status Capsule -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_status_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="10dp"
+            android:paddingRight="12dp">
+
+            <View
+                android:id="@+id/viewStatusDot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginRight="7dp"
+                android:background="@drawable/bg_btn_blue" />
+
+            <TextView
+                android:id="@+id/tvTopStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="Connecting"
+                android:textColor="#E5E5EA"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnReconnectTop"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginLeft="8dp"
+            android:background="@drawable/bg_btn_subtle"
+            android:fontFamily="sans-serif-medium"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:stateListAnimator="@null"
+            android:text="Reconnect"
+            android:textAllCaps="false"
+            android:textColor="#E5E5EA"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Main Content Viewport (1280x502 above rotary dials) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1">
+
+        <!-- TAB 1: APPLE CARPLAY ULTRA COCKPIT -->
+        <LinearLayout
+            android:id="@+id/panelCockpit"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <!-- Left Bento Tile: RPM Radial Wedge Dial + Segmented Hash Throttle Graph -->
+            <LinearLayout
+                android:id="@+id/cardRpm"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.96"
+                android:background="@drawable/bg_card"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <com.roados.obd.ArcGaugeView
+                    android:id="@+id/gaugeRpm"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="62dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_tile"
+                    android:orientation="vertical"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/tvRpmSub"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="THROTTLE PEDAL"
+                            android:textColor="#8E8E93"
+                            android:textSize="10sp"
+                            android:letterSpacing="0.06" />
+                        <TextView
+                            android:id="@+id/tvCockpitThrottle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="0%"
+                            android:textColor="#FF9F0A"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <com.roados.obd.SegmentedBarView
+                        android:id="@+id/barThrottleHash"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginTop="4dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Center Cluster: Health Banner + Ultra Speed/Gear + Live Graph & Micro-Rings -->
+            <LinearLayout
+                android:id="@+id/cardCenter"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:layout_weight="1.34"
+                android:background="@drawable/bg_card"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/tvAlertsBanner"
+                    android:layout_width="match_parent"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_alert_ok"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:text="System Normal  •  K10B Ready"
+                    android:textColor="#30D158"
+                    android:textSize="11.5sp" />
+
+                <!-- Upper Row: Speed Radial Sector Dial + Large Tabular Speed & Gear Tile -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1.15"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1.05"
+                        android:background="@drawable/bg_tile"
+                        android:padding="6dp">
+
+                        <com.roados.obd.ArcGaugeView
+                            android:id="@+id/gaugeSpeed"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:id="@+id/gearContainer"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="8dp"
+                        android:layout_weight="0.95"
+                        android:background="@drawable/bg_tile"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:letterSpacing="0.12"
+                            android:text="GEAR &amp; PACE"
+                            android:textColor="#636366"
+                            android:textSize="10sp" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="2dp">
+
+                            <TextView
+                                android:id="@+id/tvGearBig"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="N"
+                                android:textColor="#8E8E93"
+                                android:textSize="54sp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="14dp"
+                                android:orientation="vertical"
+                                android:gravity="center_horizontal">
+
+                                <TextView
+                                    android:id="@+id/tvSpeedBig"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-light"
+                                    android:text="0"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="36sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="-6dp"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:text="KM/H"
+                                    android:textColor="#636366"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvGearHint"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="STANDSTILL"
+                            android:textColor="#8E8E93"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Lower Row: Live Animated Spline Chart + Coolant & Battery Micro-Rings -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.88"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1.18"
+                        android:background="@drawable/bg_tile"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp">
+
+                        <com.roados.obd.LiveTelemetryChartView
+                            android:id="@+id/chartLive"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="8dp"
+                        android:layout_weight="0.45"
+                        android:background="@drawable/bg_tile"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="6dp">
+
+                        <com.roados.obd.SegmentedBarView
+                            android:id="@+id/ringCoolant"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:id="@+id/tvCockpitCoolant"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="COOLANT"
+                            android:textColor="#8E8E93"
+                            android:textSize="9.5sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="8dp"
+                        android:layout_weight="0.45"
+                        android:background="@drawable/bg_tile"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="6dp">
+
+                        <com.roados.obd.SegmentedBarView
+                            android:id="@+id/ringVolt"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:id="@+id/tvCockpitVolt"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="BATTERY"
+                            android:textColor="#8E8E93"
+                            android:textSize="9.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Right Bento Tile: Engine Load Dial + Chunky Fuel Pill Segments -->
+            <LinearLayout
+                android:id="@+id/cardLoad"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.96"
+                android:background="@drawable/bg_card"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <com.roados.obd.ArcGaugeView
+                    android:id="@+id/gaugeLoad"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="62dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_tile"
+                    android:orientation="vertical"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/tvLoadSub"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="FUEL  •  ECONOMY"
+                            android:textColor="#8E8E93"
+                            android:textSize="10sp" />
+                        <TextView
+                            android:id="@+id/tvCockpitKml"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="0.0 km/L"
+                            android:textColor="#30D158"
+                            android:textSize="11.5sp" />
+                    </LinearLayout>
+
+                    <com.roados.obd.SegmentedBarView
+                        android:id="@+id/barFuelPills"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginTop="4dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- TAB 2: FUEL TANK, AUTO TRIPS & SERVICE -->
+        <LinearLayout
+            android:id="@+id/panelFuel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <!-- Card 1: 35L Fuel Quantity & Speed-Density Economy -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.06"
+                    android:text="FUEL TANK (35L) &amp; ECONOMY"
+                    android:textColor="#0A84FF"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tvFuelBig"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-light"
+                    android:text="0.0 km/L"
+                    android:textColor="#FFFFFF"
+                    android:textSize="38sp" />
+
+                <TextView
+                    android:id="@+id/tvTankSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Tank: 24.0 / 35 L (69%)  •  Range ~420 km"
+                    android:textColor="#30D158"
+                    android:textSize="13sp" />
+
+                <ProgressBar
+                    android:id="@+id/pbFuelTank"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="6dp"
+                    android:max="100"
+                    android:progress="69"
+                    android:progressTint="#0A84FF" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnSetLowE"
+                        android:layout_width="0dp"
+                        android:layout_height="30dp"
+                        android:layout_weight="0.95"
+                        android:background="@drawable/bg_btn_red"
+                        android:stateListAnimator="@null"
+                        android:text="Low E (3L)"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="10.5sp" />
+
+                    <Button
+                        android:id="@+id/btnRefillFull"
+                        android:layout_width="0dp"
+                        android:layout_height="30dp"
+                        android:layout_marginLeft="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_blue"
+                        android:stateListAnimator="@null"
+                        android:text="Full (35L)"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="10.5sp" />
+
+                    <Button
+                        android:id="@+id/btnAdd5L"
+                        android:layout_width="0dp"
+                        android:layout_height="30dp"
+                        android:layout_marginLeft="5dp"
+                        android:layout_weight="0.7"
+                        android:background="@drawable/bg_btn_subtle"
+                        android:stateListAnimator="@null"
+                        android:text="+5 L"
+                        android:textAllCaps="false"
+                        android:textColor="#E5E5EA"
+                        android:textSize="10.5sp" />
+
+                    <Button
+                        android:id="@+id/btnAdd10L"
+                        android:layout_width="0dp"
+                        android:layout_height="30dp"
+                        android:layout_marginLeft="5dp"
+                        android:layout_weight="0.75"
+                        android:background="@drawable/bg_btn_subtle"
+                        android:stateListAnimator="@null"
+                        android:text="+10 L"
+                        android:textAllCaps="false"
+                        android:textColor="#E5E5EA"
+                        android:textSize="10.5sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvFuelMetrics"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="5dp"
+                    android:text="L/100km: --\nFuel Flow: -- L/h\nDFCO: NO  •  Loop: --\nSTFT: --  •  LTFT: --"
+                    android:textColor="#AEAEB2"
+                    android:textSize="13.5sp" />
+            </LinearLayout>
+
+            <!-- Card 2: Automatic Trip Recordings & History -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="10dp"
+                android:layout_weight="1.15"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.06"
+                        android:text="AUTO TRIP RECORDER"
+                        android:textColor="#30D158"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnSaveTrip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:background="@drawable/bg_btn_blue"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:stateListAnimator="@null"
+                        android:text="Save"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnResetTrip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:layout_marginLeft="6dp"
+                        android:background="@drawable/bg_btn_red"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:stateListAnimator="@null"
+                        android:text="Reset"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvTripMetrics"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="Distance: 0.00 km  •  Avg: 0.0 km/L\nFuel: 0.00 L  •  Drive: 00:00:00  •  Idle: 0s\nMax Speed: 0 km/h  •  Max RPM: 0"
+                    android:textColor="#F5F7FA"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.06"
+                    android:text="RECORDED TRIP HISTORY"
+                    android:textColor="#636366"
+                    android:textSize="10sp" />
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_input"
+                    android:padding="8dp">
+
+                    <TextView
+                        android:id="@+id/tvTripHistory"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:lineSpacingExtra="4dp"
+                        android:text="Auto-saves completed drives."
+                        android:textColor="#AEAEB2"
+                        android:textSize="11.5sp" />
+                </ScrollView>
+            </LinearLayout>
+
+            <!-- Card 3: Service Reminder + Launch Timer -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="10dp"
+                android:layout_weight="0.9"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.06"
+                    android:text="SERVICE REMINDERS"
+                    android:textColor="#FF9F0A"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tvServiceSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="Odo: 0 km\nOil &amp; Filter: 10,000 km\nAir &amp; Plugs: 20,000 km\nMajor Service: 40,000 km"
+                    android:textColor="#E5E5EA"
+                    android:textSize="12.5sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="#262933" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.06"
+                    android:text="LAUNCH TIMER"
+                    android:textColor="#0A84FF"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tvPerfState"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="READY"
+                    android:textColor="#0A84FF"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tvPerfTimes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="sans-serif-light"
+                    android:lineSpacingExtra="4dp"
+                    android:text="0–60 km/h:  -- s\n0–100 km/h: -- s"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp" />
+
+                <Button
+                    android:id="@+id/btnArmPerf"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_btn_blue"
+                    android:fontFamily="sans-serif-medium"
+                    android:stateListAnimator="@null"
+                    android:text="Arm Launch Timer"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- TAB 3: 24x7 MECHANIC & FULL ECU / FRAME DATA -->
+        <LinearLayout
+            android:id="@+id/panelDiag"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <!-- Left Card: 24x7 Mechanic Health & All ECU Sensors -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.06"
+                        android:text="24x7 MECHANIC CHECK"
+                        android:textColor="#30D158"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvMechanicScore"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_alert_ok"
+                        android:fontFamily="sans-serif-medium"
+                        android:paddingLeft="10dp"
+                        android:paddingTop="3dp"
+                        android:paddingRight="10dp"
+                        android:paddingBottom="3dp"
+                        android:text="HEALTH 100%"
+                        android:textColor="#30D158"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvMechanicReport"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_tile"
+                    android:fontFamily="monospace"
+                    android:lineSpacingExtra="3dp"
+                    android:padding="8dp"
+                    android:text="Waiting for ECU telemetry..."
+                    android:textColor="#F5F7FA"
+                    android:textSize="11.5sp" />
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/tvDiagSensors"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:lineSpacingExtra="4dp"
+                        android:textColor="#AEAEB2"
+                        android:textSize="12sp" />
+                </ScrollView>
+            </LinearLayout>
+
+            <!-- Right Card: Mode 02 Freeze Frame, Readiness & DTCs -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.06"
+                        android:text="FRAME DATA, READINESS &amp; DTCs"
+                        android:textColor="#FF9F0A"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnScanDtc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:background="@drawable/bg_btn_blue"
+                        android:fontFamily="sans-serif-medium"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
+                        android:stateListAnimator="@null"
+                        android:text="Full ECU Scan"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="11.5sp" />
+
+                    <Button
+                        android:id="@+id/btnClearDtc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:layout_marginLeft="8dp"
+                        android:background="@drawable/bg_btn_red"
+                        android:fontFamily="sans-serif-medium"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
+                        android:stateListAnimator="@null"
+                        android:text="Clear DTCs"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="11.5sp" />
+                </LinearLayout>
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_input"
+                    android:padding="10dp">
+
+                    <TextView
+                        android:id="@+id/tvDtcList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:lineSpacingExtra="4dp"
+                        android:text="Tap Full ECU Scan to dump Readiness, Mode 02 Freeze Frame, Mode 06 &amp; DTCs."
+                        android:textColor="#E5E5EA"
+                        android:textSize="12.5sp" />
+                </ScrollView>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- TAB 4: SETUP, SERVICE RESET & AT CONSOLE -->
+        <LinearLayout
+            android:id="@+id/panelSetup"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ScrollView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card"
+                android:padding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.06"
+                        android:text="ODOMETER &amp; SERVICE SCHEDULE"
+                        android:textColor="#FF9F0A"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/etSetupOdo"
+                            android:layout_width="0dp"
+                            android:layout_height="34dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_input"
+                            android:hint="Car Odo (km)"
+                            android:inputType="numberDecimal"
+                            android:paddingLeft="10dp"
+                            android:paddingRight="10dp"
+                            android:singleLine="true"
+                            android:textColor="#FFFFFF"
+                            android:textColorHint="#636366"
+                            android:textSize="12.5sp" />
+
+                        <Button
+                            android:id="@+id/btnSetOdo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="34dp"
+                            android:layout_marginLeft="8dp"
+                            android:background="@drawable/bg_btn_blue"
+                            android:paddingLeft="12dp"
+                            android:paddingRight="12dp"
+                            android:stateListAnimator="@null"
+                            android:text="Set Odo"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11.5sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnDoneOil"
+                            android:layout_width="0dp"
+                            android:layout_height="30dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_btn_subtle"
+                            android:stateListAnimator="@null"
+                            android:text="Oil Serviced"
+                            android:textAllCaps="false"
+                            android:textColor="#30D158"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/btnDoneAir"
+                            android:layout_width="0dp"
+                            android:layout_height="30dp"
+                            android:layout_marginLeft="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_btn_subtle"
+                            android:stateListAnimator="@null"
+                            android:text="Air/Plugs Done"
+                            android:textAllCaps="false"
+                            android:textColor="#30D158"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/btnDoneMajor"
+                            android:layout_width="0dp"
+                            android:layout_height="30dp"
+                            android:layout_marginLeft="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_btn_subtle"
+                            android:stateListAnimator="@null"
+                            android:text="Major Done"
+                            android:textAllCaps="false"
+                            android:textColor="#30D158"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.06"
+                        android:text="ADAPTER &amp; K10B CALIBRATION"
+                        android:textColor="#0A84FF"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="115dp"
+                            android:layout_height="wrap_content"
+                            android:text="OBDII MAC"
+                            android:textColor="#8E8E93"
+                            android:textSize="12sp" />
+
+                        <EditText
+                            android:id="@+id/etSetupMac"
+                            android:layout_width="0dp"
+                            android:layout_height="32dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_input"
+                            android:paddingLeft="8dp"
+                            android:singleLine="true"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="115dp"
+                            android:layout_height="wrap_content"
+                            android:text="VE (%) / Shift / C"
+                            android:textColor="#8E8E93"
+                            android:textSize="12sp" />
+
+                        <EditText
+                            android:id="@+id/etSetupVe"
+                            android:layout_width="0dp"
+                            android:layout_height="32dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_input"
+                            android:inputType="numberDecimal"
+                            android:paddingLeft="8dp"
+                            android:singleLine="true"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp" />
+
+                        <EditText
+                            android:id="@+id/etSetupShift"
+                            android:layout_width="0dp"
+                            android:layout_height="32dp"
+                            android:layout_marginLeft="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_input"
+                            android:inputType="number"
+                            android:paddingLeft="8dp"
+                            android:singleLine="true"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp" />
+
+                        <EditText
+                            android:id="@+id/etSetupWarnC"
+                            android:layout_width="0dp"
+                            android:layout_height="32dp"
+                            android:layout_marginLeft="6dp"
+                            android:layout_weight="0.8"
+                            android:background="@drawable/bg_input"
+                            android:inputType="number"
+                            android:paddingLeft="8dp"
+                            android:singleLine="true"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <CheckBox
+                        android:id="@+id/cbAutoConnect"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Auto-connect OBDII 24x7 in background"
+                        android:textColor="#E5E5EA"
+                        android:textSize="12sp" />
+
+                    <CheckBox
+                        android:id="@+id/cbTcpBridge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Enable TCP Bridge (127.0.0.1:35000)"
+                        android:textColor="#E5E5EA"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnSaveSetup"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_btn_blue"
+                            android:fontFamily="sans-serif-medium"
+                            android:stateListAnimator="@null"
+                            android:text="Save &amp; Apply"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF" />
+
+                        <Button
+                            android:id="@+id/btnDisconnectObd"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:layout_marginLeft="8dp"
+                            android:background="@drawable/bg_btn_red"
+                            android:fontFamily="sans-serif-medium"
+                            android:paddingLeft="14dp"
+                            android:paddingRight="14dp"
+                            android:stateListAnimator="@null"
+                            android:text="Disconnect"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Raw ELM327 / Suzuki AT Terminal -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="10dp"
+                android:layout_weight="1.05"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.06"
+                    android:text="ELM327 / SUZUKI CONSOLE"
+                    android:textColor="#30D158"
+                    android:textSize="11sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/etRawCmd"
+                        android:layout_width="0dp"
+                        android:layout_height="34dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_input"
+                        android:hint="e.g. ATI, 0904, 020200, 21B0"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:singleLine="true"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#636366"
+                        android:textSize="12.5sp" />
+
+                    <Button
+                        android:id="@+id/btnSendRaw"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:layout_marginLeft="8dp"
+                        android:background="@drawable/bg_btn_green"
+                        android:fontFamily="sans-serif-medium"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:stateListAnimator="@null"
+                        android:text="Send"
+                        android:textAllCaps="false"
+                        android:textColor="#000000" />
+                </LinearLayout>
+
+                <ScrollView
+                    android:id="@+id/scrollTerm"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_input"
+                    android:padding="10dp">
+
+                    <TextView
+                        android:id="@+id/tvTermLog"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:textColor="#AEAEB2"
+                        android:textSize="12sp" />
+                </ScrollView>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

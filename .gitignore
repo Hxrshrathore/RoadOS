@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+# Build outputs & temporary artifacts
+*/build/
+build/
+dist/
+backup/
+*.apk
+*.ap_
+*.dex
+*.class
+*.flat
+*.idsig
+*.keystore
+
+# Local diagnostics & IDE clutter
+RoadOS-Full-Diagnostic.txt
+obd-bridge-test/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
