@@ -88,14 +88,14 @@ The assistant will:
 
 **Windows (PowerShell):**
 ```powershell
-git clone <your-repo-url>
+git clone https://github.com/Hxrshrathore/RoadOS
 cd android-stereo
 .\scripts\setup.ps1 -Ip 192.168.29.4
 ```
 
 **macOS / Linux:**
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Hxrshrathore/RoadOS
 cd android-stereo
 chmod +x scripts/*.sh
 ./scripts/setup.sh --ip 192.168.29.4
